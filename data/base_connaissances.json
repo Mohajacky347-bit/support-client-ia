@@ -1,0 +1,31 @@
+{
+  "entreprise": "MadaNet (fictive)",
+  "offres": [
+    {"nom": "Essentiel", "debit": "10 Mbps", "prix_ar_mois": 60000},
+    {"nom": "Confort", "debit": "30 Mbps", "prix_ar_mois": 120000},
+    {"nom": "Pro", "debit": "100 Mbps", "prix_ar_mois": 300000}
+  ],
+  "faq": [
+    {"id": 1, "question": "Quelles sont vos offres ?", "reponse": "Essentiel (10 Mbps), Confort (30 Mbps) et Pro (100 Mbps)."},
+    {"id": 2, "question": "Combien coûte l'offre Essentiel ?", "reponse": "60 000 Ar par mois."},
+    {"id": 3, "question": "Combien coûte l'offre Confort ?", "reponse": "120 000 Ar par mois."},
+    {"id": 4, "question": "Combien coûte l'offre Pro ?", "reponse": "300 000 Ar par mois."},
+    {"id": 5, "question": "Comment m'abonner ?", "reponse": "En agence, avec une pièce d'identité et un justificatif de domicile."},
+    {"id": 6, "question": "Comment payer ma facture ?", "reponse": "En agence ou par Mobile Money."},
+    {"id": 7, "question": "Quand dois-je payer ?", "reponse": "Avant la date limite indiquée sur la facture."},
+    {"id": 8, "question": "Où trouver ma facture ?", "reponse": "Dans votre espace client, rubrique Factures."},
+    {"id": 9, "question": "Internet ne fonctionne pas, que faire ?", "reponse": "Vérifiez les câbles, puis redémarrez le modem."},
+    {"id": 10, "question": "Ma connexion est lente, que faire ?", "reponse": "Redémarrez le modem et testez avec un seul appareil."},
+    {"id": 11, "question": "Comment changer le mot de passe Wi-Fi ?", "reponse": "Connectez-vous à l'interface du modem, rubrique Wi-Fi."},
+    {"id": 12, "question": "J'ai oublié le mot de passe de mon espace client.", "reponse": "Cliquez sur « Mot de passe oublié » à la connexion."},
+    {"id": 13, "question": "Que signifie le voyant rouge du modem ?", "reponse": "La ligne n'est pas détectée. Vérifiez le câble."},
+    {"id": 14, "question": "Comment changer d'offre ?", "reponse": "Faites la demande en agence ou dans l'espace client."},
+    {"id": 15, "question": "Comment résilier mon abonnement ?", "reponse": "Déposez une demande écrite en agence."},
+    {"id": 16, "question": "Je déménage, que faire ?", "reponse": "Demandez un transfert de ligne, sous réserve d'éligibilité."},
+    {"id": 17, "question": "Ma zone est-elle couverte ?", "reponse": "Indiquez votre quartier en agence pour un test d'éligibilité."},
+    {"id": 18, "question": "Comment signaler une panne ?", "reponse": "Décrivez-la ici : un ticket sera créé si nécessaire."},
+    {"id": 19, "question": "Comment faire une réclamation ?", "reponse": "Décrivez le problème ici : il sera transmis à un responsable."},
+    {"id": 20, "question": "Comment suivre mon ticket ?", "reponse": "Avec son numéro, auprès du service client."}
+  ],
+  "escalade": ["remboursement", "geste commercial", "litige de facture", "délai d'intervention", "réclamation"]
+}
