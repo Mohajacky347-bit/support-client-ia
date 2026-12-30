@@ -78,30 +78,15 @@ jobs:
 
       - name: Préparer le README pour Hugging Face Spaces
         run: |
-          python - <<'PY'
-          from pathlib import Path
-
-          readme = Path("README.md")
-          content = readme.read_text(encoding="utf-8") if readme.exists() else ""
-
-          frontmatter = """---
-title: MadaNet Support Client
-emoji: 🌐
-colorFrom: blue
-colorTo: indigo
-sdk: gradio
-sdk_version: 4.44.0
-app_file: app.py
-pinned: false
----
-
-"""
-          if not content.lstrip().startswith("---"):
-              readme.write_text(frontmatter + content, encoding="utf-8")
-              print("✅ Frontmatter Hugging Face ajouté au README")
-          else:
-              print("ℹ️ Frontmatter déjà présent")
-          PY
+          if ! head -n 1 README.md | grep -q '^---'; then
+            printf '%s\n' '---' 'title: MadaNet Support Client' 'emoji: 🌐' \
+              'colorFrom: blue' 'colorTo: indigo' 'sdk: gradio' \
+              'sdk_version: 5.49.1' 'app_file: app.py' 'pinned: false' \
+              '---' '' > entete.md
+            cat entete.md README.md > nouveau.md
+            mv nouveau.md README.md
+            rm entete.md
+          fi
 
       - name: Pousser le code vers Hugging Face Spaces
         env:
