@@ -372,7 +372,7 @@ def compute_stats():
 #  Interface Gradio
 # =====================================================================
 CSS = """
-.gradio-container {max-width: 1400px !important; margin: 0 auto !important; background: #F5F7FA !important;}
+.gradio-container {max-width: 1400px !important; margin: 0 auto !important;}
 footer {display: none !important;}
 
 .madanet-header {
