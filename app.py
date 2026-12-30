@@ -12,6 +12,14 @@ from datetime import datetime
 import pandas as pd
 import gradio as gr
 import plotly.graph_objects as go
+import spaces
+
+
+@spaces.GPU
+def _gpu():
+    """Fonction vide : ZeroGPU exige au moins une fonction GPU."""
+    pass
+
 
 # --- Chemins ---
 BASE_DIR = Path(__file__).resolve().parent
