@@ -1,0 +1,119 @@
+name: CI-CD · Tests & Déploiement Hugging Face Spaces
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Tests & vérification du code
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer PyTorch CPU (évite les paquets CUDA lourds)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+
+      - name: Installer les dépendances du projet
+        run: |
+          pip install -r requirements.txt
+
+      - name: Vérifier la syntaxe Python
+        run: |
+          python -m compileall src app.py
+
+      - name: Tester l'import du classifieur et une prédiction
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "src")
+          from classifieur import classer
+          cat, score = classer("Quel est le prix de la Fibre 50M ?")
+          print(f"Test classifieur OK -> categorie={cat}, score={score:.3f}")
+          PY
+
+      - name: Lancer les tests pytest s'ils existent
+        run: |
+          if [ -d "tests" ]; then
+            pytest -q
+          else
+            echo "Aucun dossier tests/ : étape ignorée."
+          fi
+
+  deploy:
+    name: Déploiement sur Hugging Face Spaces
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Vérifier les secrets de déploiement
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_USERNAME: ${{ secrets.HF_USERNAME }}
+          SPACE_NAME: ${{ secrets.SPACE_NAME }}
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_USERNAME" ] || [ -z "$SPACE_NAME" ]; then
+            echo "❌ Secrets manquants : HF_TOKEN, HF_USERNAME ou SPACE_NAME"
+            exit 1
+          fi
+          echo "✅ Secrets présents"
+
+      - name: Préparer le README pour Hugging Face Spaces
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          readme = Path("README.md")
+          content = readme.read_text(encoding="utf-8") if readme.exists() else ""
+
+          frontmatter = """---
+title: MadaNet Support Client
+emoji: 🌐
+colorFrom: blue
+colorTo: indigo
+sdk: gradio
+sdk_version: 4.44.0
+app_file: app.py
+pinned: false
+---
+
+"""
+          if not content.lstrip().startswith("---"):
+              readme.write_text(frontmatter + content, encoding="utf-8")
+              print("✅ Frontmatter Hugging Face ajouté au README")
+          else:
+              print("ℹ️ Frontmatter déjà présent")
+          PY
+
+      - name: Pousser le code vers Hugging Face Spaces
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_USERNAME: ${{ secrets.HF_USERNAME }}
+          SPACE_NAME: ${{ secrets.SPACE_NAME }}
+        run: |
+          git config --global user.email "actions@github.com"
+          git config --global user.name "GitHub Actions"
+
+          git add README.md
+          git commit -m "chore: ajout frontmatter Hugging Face Spaces" || true
+
+          git remote add space "https://${HF_USERNAME}:${HF_TOKEN}@huggingface.co/spaces/${HF_USERNAME}/${SPACE_NAME}"
+          git push --force space HEAD:main
