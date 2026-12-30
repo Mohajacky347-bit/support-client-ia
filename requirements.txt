@@ -1,0 +1,15 @@
+# --- Data & IA ---
+pandas
+numpy
+scikit-learn==1.5.2
+joblib
+sentence-transformers
+# --- Interface & API ---
+gradio>=4.44
+fastapi
+uvicorn
+plotly
+# --- Outils ---
+requests
+httpx
+pytest
