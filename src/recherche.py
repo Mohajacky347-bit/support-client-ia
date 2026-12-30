@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 from sentence_transformers import SentenceTransformer, util
@@ -6,7 +5,7 @@ from sentence_transformers import SentenceTransformer, util
 BASE = Path(__file__).resolve().parent.parent / "data" / "base_connaissances.json"
 faq = json.loads(BASE.read_text(encoding="utf-8"))["faq"]
 
-modele = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
+modele = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2", device="cpu")
 vecteurs = modele.encode([q["question"] for q in faq], convert_to_tensor=True)
 
 def chercher(texte):
