@@ -1,0 +1,11 @@
+stages:
+  train:
+    cmd: python notebooks/02_classifieur.py
+    deps:
+      - data/demandes.csv
+      - data/test.csv
+    outs:
+      - models/model.pkl
+    metrics:
+      - reports/metrics.json:
+          cache: false
